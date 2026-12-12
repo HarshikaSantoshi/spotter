@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotter: a form check for squats, push-ups and curls, in your browser</title>
+<meta name="description" content="Upload a squat, push-up or bicep curl video. A pose model checks your form in your browser. Your video never leaves your device.">
+<meta property="og:title" content="Spotter">
+<meta property="og:description" content="A pose model that checks squat, push-up and bicep curl form, right in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23C8262E'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23F4F4F1'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Public+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --concrete: #D8DAD6;
+    --chalk: #F4F4F1;
+    --ink: #1A1C1F;
+    --muted: #5A5F64;
+    --line: #B9BCB7;
+    --squat: #C8262E;     /* 25 kg plate red */
+    --push_up: #1F4FA3;   /* 20 kg plate blue */
+    --bicep_curl: #E3A815;/* 15 kg plate yellow */
+    --good: #2E7D4F;      /* 10 kg plate green */
+    --stage: #22252A;
+    --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+    --body: "Public Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--concrete); color: var(--ink); font: 17px/1.55 var(--body); }
+  a { color: inherit; text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--push_up); outline-offset: 3px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 2px solid var(--ink); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font: 800 26px/1 var(--display); text-decoration: none; }
+  .brand svg { width: 22px; height: 22px; }
+  .topbar nav { display: flex; align-items: center; gap: 26px; font-size: 15px; }
+  .topbar nav a.plain { text-decoration: none; }
+  .topbar nav a.plain:hover { text-decoration: underline; }
+  .gh { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: var(--chalk); text-decoration: none; font-weight: 600; padding: 10px 16px; border-radius: 999px; }
+  .gh:hover { background: #000; }
+  .gh svg { width: 18px; height: 18px; fill: currentColor; }
+  header { padding: 44px 0 8px; }
+  h1 { font: 900 clamp(64px, 19vw, 210px)/0.8 var(--display); margin: 0; letter-spacing: 0.01em; display: flex; align-items: center; }
+  h1 .plate { width: 0.86em; height: 0.86em; margin: 0 0.04em; flex: none; }
+  .tagline { font: 600 clamp(26px, 3vw, 36px)/1.1 var(--display); margin: 18px 0 0; max-width: 24ch; }
+  .lede { max-width: 62ch; margin: 14px 0 32px; font-size: 18px; color: #33373B; }
+
+  /* Main tool */
+  .tool { display: grid; grid-template-columns: 7fr 5fr; gap: 20px; align-items: stretch; }
+  .stage { position: relative; background: var(--stage); border-radius: 6px; min-height: 420px; overflow: hidden; display: grid; place-items: center; }
+  .stage video, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .stage canvas { pointer-events: none; }
+  .drop { position: relative; z-index: 2; text-align: center; color: var(--chalk); padding: 32px; }
+  .drop p { margin: 10px 0 0; color: #C9CCCF; font-size: 15px; }
+  .stage.dragging { outline: 4px dashed var(--bicep_curl); outline-offset: -12px; }
+  .stage.has-video .drop { display: none; }
+  .btn { font: 600 16px/1 var(--body); border: 0; border-radius: 999px; padding: 14px 22px; cursor: pointer; background: var(--chalk); color: var(--ink); }
+  .btn:hover { background: #fff; }
+  .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+  .btn[disabled] { opacity: .5; cursor: default; }
+  .progress { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: 12px 16px; color: var(--chalk); font-size: 14px; background: linear-gradient(transparent, rgba(0,0,0,.6)); display: none; }
+  .progress.on { display: block; }
+  .bar { height: 4px; background: rgba(255,255,255,.2); margin-top: 6px; border-radius: 2px; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--bicep_curl); border-radius: 2px; transition: width .15s linear; }
+
+  .readout { background: var(--chalk); border-radius: 6px; padding: 26px 26px 22px; display: flex; flex-direction: column; gap: 18px; min-height: 420px; }
+  .readout .empty { color: var(--muted); margin: auto 0; }
+  .readout h2 { font: 600 15px/1.2 var(--body); color: var(--muted); margin: 0 0 4px; }
+  .exercise { font: 900 clamp(48px, 6vw, 72px)/0.9 var(--display); margin: 0; }
+  .sub { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .verdict { font: 800 clamp(36px, 4.4vw, 52px)/0.95 var(--display); margin: 0; }
+  .meter { position: relative; height: 12px; border-radius: 6px; margin-top: 10px;
+    background: linear-gradient(90deg, var(--good) 0 40%, #9AA09C 40% 60%, var(--squat) 60% 100%); }
+  .meter b { position: absolute; top: -5px; width: 4px; height: 22px; background: var(--ink); border-radius: 2px; transform: translateX(-2px); }
+  .scale { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .truth { font-size: 14px; padding: 8px 12px; border-radius: 4px; background: #E6E7E3; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .chart p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+  .warn { font-size: 14px; color: var(--squat); }
+
+  /* Samples */
+  .samples { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .samples > span { font-size: 15px; color: var(--muted); margin-right: 4px; }
+  .chip { display: inline-flex; align-items: center; gap: 9px; font: 600 15px/1 var(--body); padding: 9px 14px 9px 9px; border-radius: 999px; border: 0; background: var(--chalk); color: var(--ink); cursor: pointer; }
+  .chip:hover { background: #fff; }
+  .chip .plate { width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 6px var(--c); background: var(--chalk); }
+  .chip[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ink); }
+
+  /* Sections */
+  section.info { margin-top: 72px; }
+  section.info h2 { font: 800 clamp(40px, 5vw, 60px)/0.95 var(--display); margin: 0 0 22px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  .steps li { counter-increment: s; border-top: 3px solid var(--ink); padding-top: 14px; }
+  .steps li::before { content: counter(s); font: 900 56px/1 var(--display); display: block; margin-bottom: 6px; }
+  .steps h3 { font: 600 19px/1.3 var(--body); margin: 0 0 6px; }
+  .steps p { margin: 0; color: #33373B; }
+  .prose { max-width: 68ch; }
+  table { border-collapse: collapse; width: 100%; max-width: 880px; font-size: 16px; margin: 8px 0 18px; }
+  th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 14px; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.ours td { font-weight: 600; }
+  .note { font-size: 15px; color: var(--muted); }
+  footer { margin: 80px 0 40px; padding-top: 18px; border-top: 3px solid var(--ink); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 15px; }
+
+  @media (max-width: 860px) {
+    .tool { grid-template-columns: 1fr; }
+    .stage { min-height: 300px; aspect-ratio: 4 / 3; }
+    .readout { min-height: 0; }
+    .steps { grid-template-columns: 1fr; }
+    .topbar nav a.plain { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="brand" href="#top" aria-label="Spotter, back to top">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#C8262E"/><circle cx="20" cy="20" r="12.5" fill="none" stroke="#9E1B22" stroke-width="2"/><circle cx="20" cy="20" r="5" fill="#F4F4F1"/></svg>
+      Spotter
+    </a>
+    <nav>
+      <a class="plain" href="#how">How it works</a>
+      <a class="plain" href="#accuracy">Accuracy</a>
+      <a class="gh" href="https://github.com/HarshikaSantoshi/spotter" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+    </nav>
+  </div>
+  <header id="top">
+    <h1 aria-label="Spotter">SP<svg class="plate" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="#C8262E"/><circle cx="50" cy="50" r="33" fill="none" stroke="#9E1B22" stroke-width="3"/><circle cx="50" cy="50" r="12" fill="#D8DAD6"/><circle cx="50" cy="50" r="12" fill="none" stroke="#1A1C1F" stroke-width="2"/></svg>TTER</h1>
+    <p class="tagline">A second pair of eyes on your squat, push-up and curl.</p>
+  </header>
+  <p class="lede">Film a squat, push-up or bicep curl from the side and drop the video here. A pose model reads your joints and tells you whether your form needs work. It runs in your browser, so your video never leaves your device.</p>
+
+  <div class="tool">
+    <div class="stage" id="stage">
+      <video id="video" playsinline muted loop></video>
+      <canvas id="overlay"></canvas>
+      <div class="drop" id="drop">
+        <button class="btn" id="pick">Choose a video</button>
+        <p>or drag one here. Side view, whole body in frame, a few reps (under a minute).</p>
+        <input type="file" id="file" accept="video/*" hidden>
+      </div>
+      <div class="progress" id="progress"><span id="progressText">Loading the pose model…</span><div class="bar"><i id="barFill"></i></div></div>
+    </div>
+    <div class="readout" id="readout" aria-live="polite">
+      <p class="empty">Your result shows up here: which exercise it saw, whether the form looks good, and the joint angle it watched most closely.</p>
+    </div>
+  </div>
+
+  <div class="samples" id="samples"><span>Or try a clip from the dataset:</span></div>
+
+  <section class="info" id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>Find the body</h3><p>MediaPipe Pose finds 33 points on your body, five times a second, in 3D.</p></li>
+      <li><h3>Measure the joints</h3><p>Those points become seven numbers per moment: knee, hip, elbow and shoulder angles, how far your torso leans, and how high your hips and wrists are.</p></li>
+      <li><h3>Score the rep</h3><p>A small model (under 100 KB) reads how those numbers change over the rep. It names the exercise and gives a chance that the form needs work.</p></li>
+    </ol>
+  </section>
+
+  <section class="info" id="accuracy">
+    <h2>How accurate is it</h2>
+    <div class="prose">
+      <p>Every score below was measured on people the model never saw in training. Pose scores are averaged over 5 rounds, each holding out a different fifth of the people. The always-guess baseline is what you'd get by giving every video the same answer.</p>
+    </div>
+    <table id="metrics">
+      <thead><tr><th>Approach</th><th>Names the exercise</th><th>Judges form</th><th>Always-guess baseline</th></tr></thead>
+      <tbody>
+        <tr><td>Image features, frozen MobileNetV3 (run 1, trained with Ivy; scored on a held-out split of 5 people)</td><td class="num">92.6%</td><td class="num">40.7%</td><td class="num">51.9%</td></tr>
+      </tbody>
+    </table>
+    <div class="prose">
+      <p id="metricsSummary">Run 1 learned what you were doing, but not how well. Image features capture the scene and the movement, not small differences in joint angles. So the model on this page works from pose instead.</p>
+      <p class="note">Form is the hard part. The dataset has 25 people, so treat the form verdict as a second opinion, not a coach. This is not medical or training advice.</p>
+    </div>
+  </section>
+
+  <section class="info" id="data">
+    <h2>Data and credits</h2>
+    <div class="prose">
+      <p>Trained on <a href="https://data.mendeley.com/datasets/kgbb3yn47p/3" target="_blank" rel="noopener">A Multi-View Raw Video Dataset of Seven Fitness Exercises with Good/Bad Form Labels</a> (Mendeley Data, DOI 10.17632/kgbb3yn47p.3), licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. This page uses the squat, push-up and bicep curl videos. The sample clips are shrunk copies of dataset videos. Some videos in the dataset were labeled both good and bad, so they were removed before training.</p>
+      <p>Pose from <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker" target="_blank" rel="noopener">MediaPipe Pose Landmarker</a>. The model runs with <a href="https://onnxruntime.ai/" target="_blank" rel="noopener">ONNX Runtime Web</a>. The first experiment ran on <a href="https://interlatent.com" target="_blank" rel="noopener">Ivy by Interlatent</a>.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>Made by <a href="https://www.linkedin.com/in/harshika-santoshi" target="_blank" rel="noopener">Harshika</a></span>
+    <a href="https://github.com/HarshikaSantoshi/spotter" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

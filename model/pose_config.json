@@ -1,0 +1,52 @@
+{
+  "model": "pose_model.onnx",
+  "pose_model": "MediaPipe Pose Landmarker (full), world landmarks",
+  "pose_model_url": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task",
+  "sample_fps": 5,
+  "sequence_length": 96,
+  "features": [
+    "knee_angle",
+    "hip_angle",
+    "elbow_angle",
+    "shoulder_angle",
+    "torso_lean",
+    "hip_height",
+    "wrist_height",
+    "d_knee_angle",
+    "d_hip_angle",
+    "d_elbow_angle",
+    "d_shoulder_angle",
+    "d_torso_lean",
+    "d_hip_height",
+    "d_wrist_height"
+  ],
+  "landmarks_left": [
+    11,
+    13,
+    15,
+    23,
+    25,
+    27
+  ],
+  "landmarks_right": [
+    12,
+    14,
+    16,
+    24,
+    26,
+    28
+  ],
+  "side_rule": "use the side with higher mean visibility over the clip",
+  "missing_frames": "copy the nearest frame where a person was found",
+  "input": "features: float32 [batch, 96, 14]",
+  "outputs": {
+    "exercise_probs": [
+      "squat",
+      "push_up",
+      "bicep_curl"
+    ],
+    "bad_form_probs": "P(bad form) for each exercise, same order; read the one for the predicted exercise"
+  },
+  "threshold_bad": 0.5,
+  "chosen": "cnn"
+}

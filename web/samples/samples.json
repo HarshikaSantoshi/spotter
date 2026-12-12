@@ -1,0 +1,38 @@
+[
+  {
+    "file": "squat_good.mp4",
+    "exercise": "squat",
+    "quality": "good",
+    "source": "subject_010_squat_good_side.mp4"
+  },
+  {
+    "file": "squat_bad.mp4",
+    "exercise": "squat",
+    "quality": "bad",
+    "source": "subject_010_squat_bad_side.mp4"
+  },
+  {
+    "file": "push_up_good.mp4",
+    "exercise": "push_up",
+    "quality": "good",
+    "source": "subject_010_push_up_good_side.mp4"
+  },
+  {
+    "file": "push_up_bad.mp4",
+    "exercise": "push_up",
+    "quality": "bad",
+    "source": "subject_010_push_up_bad_side.mp4"
+  },
+  {
+    "file": "bicep_curl_good.mp4",
+    "exercise": "bicep_curl",
+    "quality": "good",
+    "source": "subject_010_bicep_curl_good_side.mp4"
+  },
+  {
+    "file": "bicep_curl_bad.mp4",
+    "exercise": "bicep_curl",
+    "quality": "bad",
+    "source": "subject_010_bicep_curl_bad_side.mp4"
+  }
+]

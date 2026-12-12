@@ -1,0 +1,20 @@
+{
+ "bicep_curl/good/subject_021_bicep_curl_good_side.mp4": "Identical video file labelled both good and bad for subject 021 (bicep_curl); label conflict, both copies removed",
+ "bicep_curl/bad/subject_021_bicep_curl_bad_side.mp4": "Identical video file labelled both good and bad for subject 021 (bicep_curl); label conflict, both copies removed",
+ "bicep_curl/good/subject_023_bicep_curl_good_side.mp4": "Identical video file labelled both good and bad for subject 023 (bicep_curl); label conflict, both copies removed",
+ "bicep_curl/bad/subject_023_bicep_curl_bad_side.mp4": "Identical video file labelled both good and bad for subject 023 (bicep_curl); label conflict, both copies removed",
+ "bicep_curl/good/subject_024_bicep_curl_good_side.mp4": "Identical video file labelled both good and bad for subject 024 (bicep_curl); label conflict, both copies removed",
+ "bicep_curl/bad/subject_024_bicep_curl_bad_side.mp4": "Identical video file labelled both good and bad for subject 024 (bicep_curl); label conflict, both copies removed",
+ "push_up/good/subject_019_push_up_good_side.mp4": "Identical video file labelled both good and bad for subject 019 (push_up); label conflict, both copies removed",
+ "push_up/bad/subject_019_push_up_bad_side.mp4": "Identical video file labelled both good and bad for subject 019 (push_up); label conflict, both copies removed",
+ "squat/good/subject_023_squat_good_side.mp4": "Identical video file labelled both good and bad for subject 023 (squat); label conflict, both copies removed",
+ "squat/bad/subject_023_squat_bad_side.mp4": "Identical video file labelled both good and bad for subject 023 (squat); label conflict, both copies removed",
+ "push_up/bad/subject_014_push_up_bad_side.mp4": "Identical to push_up/bad/subject_020 (train vs val leak); train copy removed, val copy kept",
+ "squat/bad/subject_026_squat_bad_side.mp4": "Identical to squat/good/subject_015 (good vs bad label conflict); both removed",
+ "squat/good/subject_015_squat_good_side.mp4": "Identical to squat/bad/subject_026 (good vs bad label conflict); both removed",
+ "bicep_curl/bad/subject_026_bicep_curl_bad_side.mp4": "Exact duplicate of bicep_curl/bad/subject_015 (same label, both train); kept subject_015",
+ "bicep_curl/good/subject_026_bicep_curl_good_side.mp4": "Exact duplicate of bicep_curl/good/subject_015 (same label, both train); kept subject_015",
+ "push_up/good/subject_013_push_up_good_side.mp4": "Exact duplicate of push_up/good/subject_010 (same label, both val); kept subject_010",
+ "squat/bad/subject_006_squat_bad_side.mp4": "Exact duplicate of squat/bad/subject_005 (same label, both train); kept subject_005",
+ "squat/good/subject_006_squat_good_side.mp4": "Exact duplicate of squat/good/subject_005 (same label, both train); kept subject_005"
+}

@@ -1,0 +1,19 @@
+# Raw and processed video (large, and the dataset has its own home on Mendeley)
+data/
+slice/
+pose_cache/
+*.mp4
+!web/samples/*.mp4
+
+# Caches and scratch
+__pycache__/
+*.pt
+*.npz
+model/previous/
+model/*.task
+
+# Secrets
+.env
+.env.*
+
+*.zip

@@ -1,0 +1,129 @@
+{
+  "videos": 382,
+  "people": 25,
+  "views": {
+    "side": 130,
+    "front": 127,
+    "diagonal": 125
+  },
+  "results": {
+    "stats": {
+      "cv_5fold_by_person": {
+        "exercise_acc_mean": 0.9856907147555758,
+        "exercise_acc_range": [
+          0.9534883720930233,
+          1.0
+        ],
+        "form_acc_mean": 0.6002562925746779,
+        "form_acc_range": [
+          0.4807692307692308,
+          0.6666666666666666
+        ],
+        "form_majority_baseline_mean": 0.47863478500805556,
+        "form_acc_by_view": {
+          "side": 0.5901763668430334,
+          "front": 0.5713700358815302,
+          "diagonal": 0.6385361552028218
+        }
+      },
+      "fixed_val_split": {
+        "n": 79,
+        "exercise_acc_mean": 0.9915611814345991,
+        "form_acc_mean": 0.5316455696202532,
+        "form_majority_baseline": 0.4810126582278481,
+        "seed0_detail": {
+          "exercise_acc": 0.9873417721518988,
+          "form_acc": 0.5443037974683544,
+          "per_exercise": {
+            "squat": {
+              "n": 30,
+              "exercise_acc": 1.0,
+              "form_acc": 0.5666666666666667
+            },
+            "push_up": {
+              "n": 21,
+              "exercise_acc": 0.9523809523809523,
+              "form_acc": 0.47619047619047616
+            },
+            "bicep_curl": {
+              "n": 28,
+              "exercise_acc": 1.0,
+              "form_acc": 0.5714285714285714
+            }
+          },
+          "form_confusion_good_bad": [
+            [
+              25,
+              13
+            ],
+            [
+              23,
+              18
+            ]
+          ]
+        }
+      }
+    },
+    "cnn": {
+      "cv_5fold_by_person": {
+        "exercise_acc_mean": 0.9825444676865867,
+        "exercise_acc_range": [
+          0.9418604651162791,
+          1.0
+        ],
+        "form_acc_mean": 0.6240046112335388,
+        "form_acc_range": [
+          0.5581395348837209,
+          0.7088607594936709
+        ],
+        "form_majority_baseline_mean": 0.47863478500805556,
+        "form_acc_by_view": {
+          "side": 0.6238095238095237,
+          "front": 0.5830642218573253,
+          "diagonal": 0.6629100529100529
+        }
+      },
+      "fixed_val_split": {
+        "n": 79,
+        "exercise_acc_mean": 1.0,
+        "form_acc_mean": 0.5864978902953587,
+        "form_majority_baseline": 0.4810126582278481,
+        "seed0_detail": {
+          "exercise_acc": 1.0,
+          "form_acc": 0.5949367088607594,
+          "per_exercise": {
+            "squat": {
+              "n": 30,
+              "exercise_acc": 1.0,
+              "form_acc": 0.6
+            },
+            "push_up": {
+              "n": 21,
+              "exercise_acc": 1.0,
+              "form_acc": 0.38095238095238093
+            },
+            "bicep_curl": {
+              "n": 28,
+              "exercise_acc": 1.0,
+              "form_acc": 0.75
+            }
+          },
+          "form_confusion_good_bad": [
+            [
+              28,
+              10
+            ],
+            [
+              22,
+              19
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "chosen": "cnn",
+  "onnx_size_kb": 53.1,
+  "onnx_check": "max difference vs PyTorch 3.87e-07",
+  "train_time_s": 725.9
+}
