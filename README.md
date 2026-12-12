@@ -2,7 +2,9 @@
 
 **A second pair of eyes on your squat, push-up and curl.** Upload a video and get a form check in your browser. Your video never leaves your device.
 
-[Try it](https://spotter-form.vercel.app) · Day 11 of my 31-day build challenge · Built with [Ivy by Interlatent](https://interlatent.com) for the first experiment
+[Try it](https://spotter-form.vercel.app) · 
+
+Day 11 of my 31-day build challenge · Built with [Ivy by Interlatent](https://interlatent.com) for the first experiment
 
 ![Spotter demo](docs/demo.gif)
 
