@@ -1,0 +1,18 @@
+{
+  "run_id": "3632f2e1fcb344de87bcb2a34f661e5f",
+  "recipe": "exp4-augmentation-time-stretch-jitter",
+  "status": "succeeded",
+  "note": "Experiment 4: time-stretch 0.8-1.2x + Gaussian jitter. Reverted.",
+  "metrics": {
+    "form_acc_mean": 0.6390461164755477,
+    "exercise_acc_mean": 0.9817323598977347,
+    "form_acc_fold_spread": 0.14272963323596233,
+    "form_acc_fold_std": 0.04870409154213466,
+    "baseline_form_acc": 0.6185373695611486,
+    "delta_vs_baseline": 0.02050874691439908,
+    "beats_baseline_by_more_than_spread": false,
+    "n_clips": 382,
+    "n_people": 25,
+    "folds": 5
+  }
+}

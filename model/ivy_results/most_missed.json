@@ -1,0 +1,642 @@
+[
+  {
+    "file": "push_up/bad/subject_003_push_up_bad_diagonal.mp4",
+    "subject": "003",
+    "view": "diagonal",
+    "fold": 1,
+    "exercise": "push_up",
+    "quality": "bad",
+    "ensemble_pred_exercise": "push_up",
+    "p_bad_3seed_avg": 5.951996080776154e-08,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      1.6088218046661495e-07,
+      9.423450518172838e-13,
+      1.7676759611617854e-08
+    ]
+  },
+  {
+    "file": "squat/bad/subject_020_squat_bad_side.mp4",
+    "subject": "020",
+    "view": "side",
+    "fold": 1,
+    "exercise": "squat",
+    "quality": "bad",
+    "ensemble_pred_exercise": "squat",
+    "p_bad_3seed_avg": 6.612686520579558e-08,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      3.605827858521593e-10,
+      1.8991693195857806e-07,
+      8.103080872956525e-09
+    ]
+  },
+  {
+    "file": "push_up/bad/subject_024_push_up_bad_side.mp4",
+    "subject": "024",
+    "view": "side",
+    "fold": 2,
+    "exercise": "push_up",
+    "quality": "bad",
+    "ensemble_pred_exercise": "push_up",
+    "p_bad_3seed_avg": 1.0475217275522178e-05,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      2.76628397841705e-05,
+      2.74385541843003e-07,
+      3.4884265005530324e-06
+    ]
+  },
+  {
+    "file": "bicep_curl/bad/subject_011_bicep_curl_bad_side.mp4",
+    "subject": "011",
+    "view": "side",
+    "fold": 2,
+    "exercise": "bicep_curl",
+    "quality": "bad",
+    "ensemble_pred_exercise": "bicep_curl",
+    "p_bad_3seed_avg": 1.8100498339076083e-05,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      4.178960807621479e-06,
+      6.049750145287192e-10,
+      5.0121929234592244e-05
+    ]
+  },
+  {
+    "file": "squat/bad/subject_020_squat_bad_front.mp4",
+    "subject": "020",
+    "view": "front",
+    "fold": 1,
+    "exercise": "squat",
+    "quality": "bad",
+    "ensemble_pred_exercise": "squat",
+    "p_bad_3seed_avg": 4.05044186967037e-05,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      9.236227197106928e-05,
+      2.4732646124903113e-05,
+      4.41833799413871e-06
+    ]
+  },
+  {
+    "file": "squat/good/subject_014_squat_good_front.mp4",
+    "subject": "014",
+    "view": "front",
+    "fold": 3,
+    "exercise": "squat",
+    "quality": "good",
+    "ensemble_pred_exercise": "squat",
+    "p_bad_3seed_avg": 0.9999508460362753,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.999927282333374,
+      0.9999972581863403,
+      0.9999279975891113
+    ]
+  },
+  {
+    "file": "push_up/good/subject_005_push_up_good_diagonal.mp4",
+    "subject": "005",
+    "view": "diagonal",
+    "fold": 0,
+    "exercise": "push_up",
+    "quality": "good",
+    "ensemble_pred_exercise": "push_up",
+    "p_bad_3seed_avg": 0.9996768832206726,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      1.0,
+      0.9990474581718445,
+      0.9999831914901733
+    ]
+  },
+  {
+    "file": "squat/good/subject_026_squat_good_side.mp4",
+    "subject": "026",
+    "view": "side",
+    "fold": 3,
+    "exercise": "squat",
+    "quality": "good",
+    "ensemble_pred_exercise": "squat",
+    "p_bad_3seed_avg": 0.9996709624926249,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.999128520488739,
+      0.9999988079071045,
+      0.9998855590820312
+    ]
+  },
+  {
+    "file": "push_up/good/subject_017_push_up_good_front.mp4",
+    "subject": "017",
+    "view": "front",
+    "fold": 0,
+    "exercise": "push_up",
+    "quality": "good",
+    "ensemble_pred_exercise": "push_up",
+    "p_bad_3seed_avg": 0.9996511141459147,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.9999998807907104,
+      0.9989534616470337,
+      1.0
+    ]
+  },
+  {
+    "file": "squat/good/subject_019_squat_good_front.mp4",
+    "subject": "019",
+    "view": "front",
+    "fold": 3,
+    "exercise": "squat",
+    "quality": "good",
+    "ensemble_pred_exercise": "squat",
+    "p_bad_3seed_avg": 0.9995872775713602,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.9994357228279114,
+      0.9999985694885254,
+      0.999327540397644
+    ]
+  },
+  {
+    "file": "bicep_curl/bad/subject_011_bicep_curl_bad_diagonal.mp4",
+    "subject": "011",
+    "view": "diagonal",
+    "fold": 2,
+    "exercise": "bicep_curl",
+    "quality": "bad",
+    "ensemble_pred_exercise": "bicep_curl",
+    "p_bad_3seed_avg": 0.0005478319654438716,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      2.092584736601566e-06,
+      4.040875580813008e-07,
+      0.001640999224036932
+    ]
+  },
+  {
+    "file": "squat/bad/subject_005_squat_bad_front.mp4",
+    "subject": "005",
+    "view": "front",
+    "fold": 0,
+    "exercise": "squat",
+    "quality": "bad",
+    "ensemble_pred_exercise": "squat",
+    "p_bad_3seed_avg": 0.0006836186488120196,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.001804282539524138,
+      0.00020823739760089666,
+      3.83360093110241e-05
+    ]
+  },
+  {
+    "file": "bicep_curl/bad/subject_020_bicep_curl_bad_front.mp4",
+    "subject": "020",
+    "view": "front",
+    "fold": 1,
+    "exercise": "bicep_curl",
+    "quality": "bad",
+    "ensemble_pred_exercise": "bicep_curl",
+    "p_bad_3seed_avg": 0.0009641052640224265,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.00032448009005747736,
+      0.002567598130553961,
+      2.375714558411346e-07
+    ]
+  },
+  {
+    "file": "push_up/bad/subject_002_push_up_bad_front.mp4",
+    "subject": "002",
+    "view": "front",
+    "fold": 2,
+    "exercise": "push_up",
+    "quality": "bad",
+    "ensemble_pred_exercise": "push_up",
+    "p_bad_3seed_avg": 0.0025571079682625473,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.0074685257859528065,
+      1.3759070043306565e-06,
+      0.00020142221183050424
+    ]
+  },
+  {
+    "file": "push_up/good/subject_023_push_up_good_diagonal.mp4",
+    "subject": "023",
+    "view": "diagonal",
+    "fold": 3,
+    "exercise": "push_up",
+    "quality": "good",
+    "ensemble_pred_exercise": "push_up",
+    "p_bad_3seed_avg": 0.9972701072692871,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.9995762705802917,
+      0.999998927116394,
+      0.9922351241111755
+    ]
+  },
+  {
+    "file": "squat/good/subject_026_squat_good_diagonal.mp4",
+    "subject": "026",
+    "view": "diagonal",
+    "fold": 3,
+    "exercise": "squat",
+    "quality": "good",
+    "ensemble_pred_exercise": "squat",
+    "p_bad_3seed_avg": 0.9965872764587402,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.9985709190368652,
+      0.9999758005142212,
+      0.9912151098251343
+    ]
+  },
+  {
+    "file": "bicep_curl/bad/subject_013_bicep_curl_bad_side.mp4",
+    "subject": "013",
+    "view": "side",
+    "fold": 4,
+    "exercise": "bicep_curl",
+    "quality": "bad",
+    "ensemble_pred_exercise": "bicep_curl",
+    "p_bad_3seed_avg": 0.005765719580187086,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.01692192442715168,
+      0.00037504456122405827,
+      1.8975218551986472e-07
+    ]
+  },
+  {
+    "file": "push_up/bad/subject_001_push_up_bad_diagonal.mp4",
+    "subject": "001",
+    "view": "diagonal",
+    "fold": 1,
+    "exercise": "push_up",
+    "quality": "bad",
+    "ensemble_pred_exercise": "push_up",
+    "p_bad_3seed_avg": 0.005900136350343625,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.005188878159970045,
+      0.012332731857895851,
+      0.00017879903316497803
+    ]
+  },
+  {
+    "file": "bicep_curl/bad/subject_004_bicep_curl_bad_diagonal.mp4",
+    "subject": "004",
+    "view": "diagonal",
+    "fold": 3,
+    "exercise": "bicep_curl",
+    "quality": "bad",
+    "ensemble_pred_exercise": "bicep_curl",
+    "p_bad_3seed_avg": 0.007199213393808653,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.020420553162693977,
+      0.0005219802842475474,
+      0.0006551067344844341
+    ]
+  },
+  {
+    "file": "bicep_curl/bad/subject_014_bicep_curl_bad_side.mp4",
+    "subject": "014",
+    "view": "side",
+    "fold": 3,
+    "exercise": "bicep_curl",
+    "quality": "bad",
+    "ensemble_pred_exercise": "bicep_curl",
+    "p_bad_3seed_avg": 0.007894029840826988,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.0020700758323073387,
+      0.01283347699791193,
+      0.008778536692261696
+    ]
+  },
+  {
+    "file": "bicep_curl/good/subject_019_bicep_curl_good_front.mp4",
+    "subject": "019",
+    "view": "front",
+    "fold": 3,
+    "exercise": "bicep_curl",
+    "quality": "good",
+    "ensemble_pred_exercise": "bicep_curl",
+    "p_bad_3seed_avg": 0.9915043711662292,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.9997349381446838,
+      0.9753188490867615,
+      0.9994593262672424
+    ]
+  },
+  {
+    "file": "push_up/bad/subject_017_push_up_bad_side.mp4",
+    "subject": "017",
+    "view": "side",
+    "fold": 0,
+    "exercise": "push_up",
+    "quality": "bad",
+    "ensemble_pred_exercise": "push_up",
+    "p_bad_3seed_avg": 0.008577125263400376,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.008247844874858856,
+      0.001261653727851808,
+      0.016221877187490463
+    ]
+  },
+  {
+    "file": "push_up/bad/subject_021_push_up_bad_front.mp4",
+    "subject": "021",
+    "view": "front",
+    "fold": 4,
+    "exercise": "push_up",
+    "quality": "bad",
+    "ensemble_pred_exercise": "push_up",
+    "p_bad_3seed_avg": 0.011699102818965912,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.013791350647807121,
+      0.019224848598241806,
+      0.0020811092108488083
+    ]
+  },
+  {
+    "file": "push_up/good/subject_011_push_up_good_diagonal.mp4",
+    "subject": "011",
+    "view": "diagonal",
+    "fold": 2,
+    "exercise": "push_up",
+    "quality": "good",
+    "ensemble_pred_exercise": "push_up",
+    "p_bad_3seed_avg": 0.9864289164543152,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.9669797420501709,
+      0.9999384880065918,
+      0.9923685193061829
+    ]
+  },
+  {
+    "file": "push_up/good/subject_017_push_up_good_side.mp4",
+    "subject": "017",
+    "view": "side",
+    "fold": 0,
+    "exercise": "push_up",
+    "quality": "good",
+    "ensemble_pred_exercise": "push_up",
+    "p_bad_3seed_avg": 0.9847043752670288,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.9907559752464294,
+      0.9641919732093811,
+      0.9991651773452759
+    ]
+  },
+  {
+    "file": "bicep_curl/bad/subject_008_bicep_curl_bad_side.mp4",
+    "subject": "008",
+    "view": "side",
+    "fold": 1,
+    "exercise": "bicep_curl",
+    "quality": "bad",
+    "ensemble_pred_exercise": "bicep_curl",
+    "p_bad_3seed_avg": 0.015391436446274534,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.04603235051035881,
+      3.419759764256014e-07,
+      0.00014161685248836875
+    ]
+  },
+  {
+    "file": "push_up/bad/subject_021_push_up_bad_side.mp4",
+    "subject": "021",
+    "view": "side",
+    "fold": 4,
+    "exercise": "push_up",
+    "quality": "bad",
+    "ensemble_pred_exercise": "push_up",
+    "p_bad_3seed_avg": 0.015680208827925906,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.044628389179706573,
+      4.0054581518234045e-07,
+      0.0024118367582559586
+    ]
+  },
+  {
+    "file": "bicep_curl/good/subject_001_bicep_curl_good_side.mp4",
+    "subject": "001",
+    "view": "side",
+    "fold": 1,
+    "exercise": "bicep_curl",
+    "quality": "good",
+    "ensemble_pred_exercise": "squat",
+    "p_bad_3seed_avg": 0.9784908493359884,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.9999746084213257,
+      0.9413248300552368,
+      0.9941731095314026
+    ]
+  },
+  {
+    "file": "push_up/good/subject_004_push_up_good_side.mp4",
+    "subject": "004",
+    "view": "side",
+    "fold": 3,
+    "exercise": "push_up",
+    "quality": "good",
+    "ensemble_pred_exercise": "push_up",
+    "p_bad_3seed_avg": 0.9686251878738403,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.9332913160324097,
+      0.9989689588546753,
+      0.973615288734436
+    ]
+  },
+  {
+    "file": "push_up/good/subject_009_push_up_good_side.mp4",
+    "subject": "009",
+    "view": "side",
+    "fold": 1,
+    "exercise": "push_up",
+    "quality": "good",
+    "ensemble_pred_exercise": "push_up",
+    "p_bad_3seed_avg": 0.9682711561520895,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.987514317035675,
+      0.998963475227356,
+      0.9183356761932373
+    ]
+  },
+  {
+    "file": "push_up/good/subject_015_push_up_good_front.mp4",
+    "subject": "015",
+    "view": "front",
+    "fold": 0,
+    "exercise": "push_up",
+    "quality": "good",
+    "ensemble_pred_exercise": "push_up",
+    "p_bad_3seed_avg": 0.9679315090179443,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.9670177102088928,
+      0.9367768168449402,
+      1.0
+    ]
+  },
+  {
+    "file": "squat/good/subject_009_squat_good_side.mp4",
+    "subject": "009",
+    "view": "side",
+    "fold": 1,
+    "exercise": "squat",
+    "quality": "good",
+    "ensemble_pred_exercise": "squat",
+    "p_bad_3seed_avg": 0.9654311537742615,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.9344509243965149,
+      0.9901022911071777,
+      0.9717402458190918
+    ]
+  },
+  {
+    "file": "push_up/good/subject_014_push_up_good_front.mp4",
+    "subject": "014",
+    "view": "front",
+    "fold": 3,
+    "exercise": "push_up",
+    "quality": "good",
+    "ensemble_pred_exercise": "push_up",
+    "p_bad_3seed_avg": 0.9605513016382853,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.8816667795181274,
+      1.0,
+      0.9999871253967285
+    ]
+  },
+  {
+    "file": "squat/bad/subject_005_squat_bad_side.mp4",
+    "subject": "005",
+    "view": "side",
+    "fold": 0,
+    "exercise": "squat",
+    "quality": "bad",
+    "ensemble_pred_exercise": "squat",
+    "p_bad_3seed_avg": 0.04101665550842881,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.006796128582209349,
+      0.02939784526824951,
+      0.08685599267482758
+    ]
+  },
+  {
+    "file": "push_up/bad/subject_007_push_up_bad_side.mp4",
+    "subject": "007",
+    "view": "side",
+    "fold": 4,
+    "exercise": "push_up",
+    "quality": "bad",
+    "ensemble_pred_exercise": "push_up",
+    "p_bad_3seed_avg": 0.041041276107231774,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.014388203620910645,
+      0.01891935244202614,
+      0.08981627225875854
+    ]
+  },
+  {
+    "file": "squat/good/subject_005_squat_good_side.mp4",
+    "subject": "005",
+    "view": "side",
+    "fold": 0,
+    "exercise": "squat",
+    "quality": "good",
+    "ensemble_pred_exercise": "squat",
+    "p_bad_3seed_avg": 0.9543312589327494,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.9992350339889526,
+      0.8637591004371643,
+      0.9999996423721313
+    ]
+  },
+  {
+    "file": "squat/good/subject_022_squat_good_front.mp4",
+    "subject": "022",
+    "view": "front",
+    "fold": 2,
+    "exercise": "squat",
+    "quality": "good",
+    "ensemble_pred_exercise": "squat",
+    "p_bad_3seed_avg": 0.9522815942764282,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.9996479749679565,
+      0.9661435484886169,
+      0.8910532593727112
+    ]
+  },
+  {
+    "file": "bicep_curl/good/subject_017_bicep_curl_good_front.mp4",
+    "subject": "017",
+    "view": "front",
+    "fold": 0,
+    "exercise": "bicep_curl",
+    "quality": "good",
+    "ensemble_pred_exercise": "bicep_curl",
+    "p_bad_3seed_avg": 0.9441089232762655,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.946018397808075,
+      0.940798282623291,
+      0.9455100893974304
+    ]
+  },
+  {
+    "file": "squat/bad/subject_010_squat_bad_side.mp4",
+    "subject": "010",
+    "view": "side",
+    "fold": 2,
+    "exercise": "squat",
+    "quality": "bad",
+    "ensemble_pred_exercise": "squat",
+    "p_bad_3seed_avg": 0.06118424174686273,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.11844788491725922,
+      0.040977638214826584,
+      0.024127202108502388
+    ]
+  },
+  {
+    "file": "push_up/bad/subject_021_push_up_bad_diagonal.mp4",
+    "subject": "021",
+    "view": "diagonal",
+    "fold": 4,
+    "exercise": "push_up",
+    "quality": "bad",
+    "ensemble_pred_exercise": "push_up",
+    "p_bad_3seed_avg": 0.06195208771775166,
+    "seed_miss_count": 3,
+    "seed_p_bad_pred": [
+      0.14551107585430145,
+      0.0013123257085680962,
+      0.03903286159038544
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "run_id": "7823ddb6b4c7417badde4e5929c32cdb",
+  "recipe": "exp1-form-loss-weight-1.5",
+  "status": "succeeded",
+  "note": "Experiment 1: form loss weight 1.5. Reverted.",
+  "metrics": {
+    "form_acc_mean": 0.6304057699406536,
+    "exercise_acc_mean": 0.9857115513446264,
+    "form_acc_fold_spread": 0.07751937984496116,
+    "form_acc_fold_std": 0.03199635533886367,
+    "baseline_form_acc": 0.6240046112335388,
+    "delta_vs_baseline": 0.0064011587071147735,
+    "beats_baseline_by_more_than_spread": false,
+    "n_clips": 382,
+    "n_people": 25,
+    "folds": 5
+  }
+}

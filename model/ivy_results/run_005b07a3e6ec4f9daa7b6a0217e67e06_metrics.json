@@ -1,0 +1,18 @@
+{
+  "run_id": "005b07a3e6ec4f9daa7b6a0217e67e06",
+  "recipe": "exp3-width-64",
+  "status": "succeeded",
+  "note": "Experiment 3: CNN width 64. Reverted.",
+  "metrics": {
+    "form_acc_mean": 0.6308880453877673,
+    "exercise_acc_mean": 0.9793589270333456,
+    "form_acc_fold_spread": 0.10864978902953593,
+    "form_acc_fold_std": 0.04454899091608703,
+    "baseline_form_acc": 0.6240046112335388,
+    "delta_vs_baseline": 0.0068834341542285404,
+    "beats_baseline_by_more_than_spread": false,
+    "n_clips": 382,
+    "n_people": 25,
+    "folds": 5
+  }
+}

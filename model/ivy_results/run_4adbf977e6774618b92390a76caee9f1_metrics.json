@@ -1,0 +1,41 @@
+{
+  "run_id": "4adbf977e6774618b92390a76caee9f1",
+  "recipe": "baseline-ivy-unchanged",
+  "status": "succeeded",
+  "note": "Prior Ivy baseline (unchanged CNN, same setup).",
+  "metrics": {
+    "form_acc_mean": 0.6185373695611486,
+    "exercise_acc_mean": 0.9825260106913853,
+    "form_acc_fold_means": [
+      0.6582278481012658,
+      0.6007751937984496,
+      0.623015873015873,
+      0.5769230769230769,
+      0.6337448559670782
+    ],
+    "exercise_acc_fold_means": [
+      1.0,
+      0.9534883720930233,
+      0.9920634920634921,
+      1.0,
+      0.9670781893004116
+    ],
+    "form_acc_fold_spread": 0.0813047711781889,
+    "form_acc_fold_std": 0.027834880859511857,
+    "form_acc_range": [
+      0.5465116279069767,
+      0.6835443037974683
+    ],
+    "baseline_form_acc": 0.6240046112335388,
+    "delta_vs_baseline": -0.005467241672390211,
+    "beats_baseline_by_more_than_spread": false,
+    "n_clips": 382,
+    "n_people": 25,
+    "folds": 5,
+    "train_seeds": [
+      0,
+      1,
+      2
+    ]
+  }
+}

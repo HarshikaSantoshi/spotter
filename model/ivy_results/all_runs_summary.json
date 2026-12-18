@@ -1,0 +1,299 @@
+[
+  {
+    "run_id": "ecac507547424edf8cd80a0f599a3eb8",
+    "recipe": "baseline-oof-predictions",
+    "status": "succeeded",
+    "note": "Latest baseline rerun with per-clip out-of-fold predictions saved.",
+    "metrics": {
+      "form_acc_mean": 0.6365147331604663,
+      "exercise_acc_mean": 0.9824942366236974,
+      "form_acc_fold_means": [
+        0.6708860759493671,
+        0.624031007751938,
+        0.623015873015873,
+        0.5897435897435898,
+        0.6748971193415638
+      ],
+      "exercise_acc_fold_means": [
+        0.9957805907172995,
+        0.9496124031007752,
+        1.0,
+        1.0,
+        0.9670781893004116
+      ],
+      "form_acc_fold_spread": 0.08515352959797406,
+      "form_acc_fold_std": 0.032187572930769064,
+      "form_acc_range": [
+        0.5714285714285714,
+        0.7283950617283951
+      ],
+      "baseline_form_acc": 0.6240046112335388,
+      "delta_vs_baseline": 0.012510121926927464,
+      "beats_baseline_by_more_than_spread": false,
+      "per_fold": [
+        {
+          "fold": 0,
+          "n": 79,
+          "form_acc_seeds": [
+            0.7215189873417721,
+            0.5949367088607594,
+            0.6962025316455697
+          ],
+          "form_acc_mean": 0.6708860759493671,
+          "exercise_acc_mean": 0.9957805907172995
+        },
+        {
+          "fold": 1,
+          "n": 86,
+          "form_acc_seeds": [
+            0.6046511627906976,
+            0.6511627906976745,
+            0.6162790697674418
+          ],
+          "form_acc_mean": 0.624031007751938,
+          "exercise_acc_mean": 0.9496124031007752
+        },
+        {
+          "fold": 2,
+          "n": 84,
+          "form_acc_seeds": [
+            0.6547619047619048,
+            0.5714285714285714,
+            0.6428571428571429
+          ],
+          "form_acc_mean": 0.623015873015873,
+          "exercise_acc_mean": 1.0
+        },
+        {
+          "fold": 3,
+          "n": 52,
+          "form_acc_seeds": [
+            0.5961538461538461,
+            0.5769230769230769,
+            0.5961538461538461
+          ],
+          "form_acc_mean": 0.5897435897435898,
+          "exercise_acc_mean": 1.0
+        },
+        {
+          "fold": 4,
+          "n": 81,
+          "form_acc_seeds": [
+            0.6419753086419753,
+            0.654320987654321,
+            0.7283950617283951
+          ],
+          "form_acc_mean": 0.6748971193415638,
+          "exercise_acc_mean": 0.9670781893004116
+        }
+      ],
+      "n_clips": 382,
+      "n_people": 25,
+      "folds": 5,
+      "train_seeds": [
+        0,
+        1,
+        2
+      ],
+      "form_acc_3seed_avg": 0.6465968586387435,
+      "exercise_acc_3seed_avg": 0.981675392670157,
+      "form_acc_3seed_avg_seed_pred_ex": 0.6465968586387435,
+      "form_acc_3seed_avg_fold_means": [
+        0.6835443037974683,
+        0.6162790697674418,
+        0.6071428571428571,
+        0.5769230769230769,
+        0.7283950617283951
+      ],
+      "form_acc_3seed_avg_per_exercise": {
+        "squat": {
+          "n_true": 130,
+          "form_acc_3seed_avg_true_exercise": 0.6615384615384615,
+          "n_predicted": 131,
+          "form_acc_3seed_avg_predicted_exercise": 0.648854961832061
+        },
+        "push_up": {
+          "n_true": 130,
+          "form_acc_3seed_avg_true_exercise": 0.6538461538461539,
+          "n_predicted": 129,
+          "form_acc_3seed_avg_predicted_exercise": 0.6589147286821705
+        },
+        "bicep_curl": {
+          "n_true": 122,
+          "form_acc_3seed_avg_true_exercise": 0.6229508196721312,
+          "n_predicted": 122,
+          "form_acc_3seed_avg_predicted_exercise": 0.6311475409836066
+        }
+      },
+      "best_cutoff_by_predicted_exercise": {
+        "squat": {
+          "n": 131,
+          "best_threshold": 0.6,
+          "best_acc": 0.6793893129770993,
+          "acc_at_0.5": 0.648854961832061
+        },
+        "push_up": {
+          "n": 129,
+          "best_threshold": 0.6,
+          "best_acc": 0.6821705426356589,
+          "acc_at_0.5": 0.6589147286821705
+        },
+        "bicep_curl": {
+          "n": 122,
+          "best_threshold": 0.38,
+          "best_acc": 0.6475409836065574,
+          "acc_at_0.5": 0.6311475409836066
+        }
+      },
+      "form_acc_3seed_avg_per_exercise_cutoff_predicted": 0.6701570680628273,
+      "best_cutoff_by_true_exercise": {
+        "squat": {
+          "n": 130,
+          "best_threshold": 0.63,
+          "best_acc": 0.6923076923076923,
+          "acc_at_0.5": 0.6615384615384615
+        },
+        "push_up": {
+          "n": 130,
+          "best_threshold": 0.6,
+          "best_acc": 0.6846153846153846,
+          "acc_at_0.5": 0.6538461538461539
+        },
+        "bicep_curl": {
+          "n": 122,
+          "best_threshold": 0.38,
+          "best_acc": 0.6475409836065574,
+          "acc_at_0.5": 0.6229508196721312
+        }
+      },
+      "form_acc_3seed_avg_per_exercise_cutoff_true": 0.675392670157068,
+      "prediction_definition": "3-seed ensemble: exercise = argmax of mean exercise probs across seeds; p_bad_3seed_avg = mean across seeds of that seed's P(bad) for the ensemble-predicted exercise; threshold 0.5 unless per-exercise cutoff stated."
+    }
+  },
+  {
+    "run_id": "4adbf977e6774618b92390a76caee9f1",
+    "recipe": "baseline-ivy-unchanged",
+    "status": "succeeded",
+    "note": "Prior Ivy baseline (unchanged CNN, same setup).",
+    "metrics": {
+      "form_acc_mean": 0.6185373695611486,
+      "exercise_acc_mean": 0.9825260106913853,
+      "form_acc_fold_means": [
+        0.6582278481012658,
+        0.6007751937984496,
+        0.623015873015873,
+        0.5769230769230769,
+        0.6337448559670782
+      ],
+      "exercise_acc_fold_means": [
+        1.0,
+        0.9534883720930233,
+        0.9920634920634921,
+        1.0,
+        0.9670781893004116
+      ],
+      "form_acc_fold_spread": 0.0813047711781889,
+      "form_acc_fold_std": 0.027834880859511857,
+      "form_acc_range": [
+        0.5465116279069767,
+        0.6835443037974683
+      ],
+      "baseline_form_acc": 0.6240046112335388,
+      "delta_vs_baseline": -0.005467241672390211,
+      "beats_baseline_by_more_than_spread": false,
+      "n_clips": 382,
+      "n_people": 25,
+      "folds": 5,
+      "train_seeds": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "run_id": "7823ddb6b4c7417badde4e5929c32cdb",
+    "recipe": "exp1-form-loss-weight-1.5",
+    "status": "succeeded",
+    "note": "Experiment 1: form loss weight 1.5. Reverted.",
+    "metrics": {
+      "form_acc_mean": 0.6304057699406536,
+      "exercise_acc_mean": 0.9857115513446264,
+      "form_acc_fold_spread": 0.07751937984496116,
+      "form_acc_fold_std": 0.03199635533886367,
+      "baseline_form_acc": 0.6240046112335388,
+      "delta_vs_baseline": 0.0064011587071147735,
+      "beats_baseline_by_more_than_spread": false,
+      "n_clips": 382,
+      "n_people": 25,
+      "folds": 5
+    }
+  },
+  {
+    "run_id": "7e3fa0a5404e4cf28d3b73dc225b7ef7",
+    "recipe": "exp2-regularization-drop0.5-wd0.05",
+    "status": "succeeded",
+    "note": "Experiment 2: dropout 0.5 + weight decay 0.05. Reverted.",
+    "metrics": {
+      "form_acc_mean": 0.6011015689064948,
+      "exercise_acc_mean": 0.9825629246817879,
+      "form_acc_fold_spread": 0.119928594612139,
+      "form_acc_fold_std": 0.0435650458778436,
+      "baseline_form_acc": 0.6240046112335388,
+      "delta_vs_baseline": -0.022903042327043988,
+      "beats_baseline_by_more_than_spread": false,
+      "n_clips": 382,
+      "n_people": 25,
+      "folds": 5
+    }
+  },
+  {
+    "run_id": "005b07a3e6ec4f9daa7b6a0217e67e06",
+    "recipe": "exp3-width-64",
+    "status": "succeeded",
+    "note": "Experiment 3: CNN width 64. Reverted.",
+    "metrics": {
+      "form_acc_mean": 0.6308880453877673,
+      "exercise_acc_mean": 0.9793589270333456,
+      "form_acc_fold_spread": 0.10864978902953593,
+      "form_acc_fold_std": 0.04454899091608703,
+      "baseline_form_acc": 0.6240046112335388,
+      "delta_vs_baseline": 0.0068834341542285404,
+      "beats_baseline_by_more_than_spread": false,
+      "n_clips": 382,
+      "n_people": 25,
+      "folds": 5
+    }
+  },
+  {
+    "run_id": "3632f2e1fcb344de87bcb2a34f661e5f",
+    "recipe": "exp4-augmentation-time-stretch-jitter",
+    "status": "succeeded",
+    "note": "Experiment 4: time-stretch 0.8-1.2x + Gaussian jitter. Reverted.",
+    "metrics": {
+      "form_acc_mean": 0.6390461164755477,
+      "exercise_acc_mean": 0.9817323598977347,
+      "form_acc_fold_spread": 0.14272963323596233,
+      "form_acc_fold_std": 0.04870409154213466,
+      "baseline_form_acc": 0.6185373695611486,
+      "delta_vs_baseline": 0.02050874691439908,
+      "beats_baseline_by_more_than_spread": false,
+      "n_clips": 382,
+      "n_people": 25,
+      "folds": 5
+    }
+  },
+  {
+    "run_id": "cf5f9b6681fb4892ad45a39a245c077a",
+    "recipe": "formcheck-mnv3s-frozen-pool",
+    "status": "succeeded",
+    "note": "Earlier image-features experiment (different dataset/project): frozen MobileNetV3-Small, fixed val split.",
+    "metrics": {
+      "val_score": 0.6666666666666666,
+      "exercise_acc": 0.9259259259259259,
+      "form_acc": 0.4074074074074074,
+      "n_val": 27,
+      "model_size_mb_pt": 4.728597
+    }
+  }
+]

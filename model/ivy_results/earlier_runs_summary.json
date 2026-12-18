@@ -1,0 +1,128 @@
+[
+  {
+    "run_id": "4adbf977e6774618b92390a76caee9f1",
+    "recipe": "baseline-ivy-unchanged",
+    "status": "succeeded",
+    "note": "Prior Ivy baseline (unchanged CNN, same setup).",
+    "metrics": {
+      "form_acc_mean": 0.6185373695611486,
+      "exercise_acc_mean": 0.9825260106913853,
+      "form_acc_fold_means": [
+        0.6582278481012658,
+        0.6007751937984496,
+        0.623015873015873,
+        0.5769230769230769,
+        0.6337448559670782
+      ],
+      "exercise_acc_fold_means": [
+        1.0,
+        0.9534883720930233,
+        0.9920634920634921,
+        1.0,
+        0.9670781893004116
+      ],
+      "form_acc_fold_spread": 0.0813047711781889,
+      "form_acc_fold_std": 0.027834880859511857,
+      "form_acc_range": [
+        0.5465116279069767,
+        0.6835443037974683
+      ],
+      "baseline_form_acc": 0.6240046112335388,
+      "delta_vs_baseline": -0.005467241672390211,
+      "beats_baseline_by_more_than_spread": false,
+      "n_clips": 382,
+      "n_people": 25,
+      "folds": 5,
+      "train_seeds": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "run_id": "7823ddb6b4c7417badde4e5929c32cdb",
+    "recipe": "exp1-form-loss-weight-1.5",
+    "status": "succeeded",
+    "note": "Experiment 1: form loss weight 1.5. Reverted.",
+    "metrics": {
+      "form_acc_mean": 0.6304057699406536,
+      "exercise_acc_mean": 0.9857115513446264,
+      "form_acc_fold_spread": 0.07751937984496116,
+      "form_acc_fold_std": 0.03199635533886367,
+      "baseline_form_acc": 0.6240046112335388,
+      "delta_vs_baseline": 0.0064011587071147735,
+      "beats_baseline_by_more_than_spread": false,
+      "n_clips": 382,
+      "n_people": 25,
+      "folds": 5
+    }
+  },
+  {
+    "run_id": "7e3fa0a5404e4cf28d3b73dc225b7ef7",
+    "recipe": "exp2-regularization-drop0.5-wd0.05",
+    "status": "succeeded",
+    "note": "Experiment 2: dropout 0.5 + weight decay 0.05. Reverted.",
+    "metrics": {
+      "form_acc_mean": 0.6011015689064948,
+      "exercise_acc_mean": 0.9825629246817879,
+      "form_acc_fold_spread": 0.119928594612139,
+      "form_acc_fold_std": 0.0435650458778436,
+      "baseline_form_acc": 0.6240046112335388,
+      "delta_vs_baseline": -0.022903042327043988,
+      "beats_baseline_by_more_than_spread": false,
+      "n_clips": 382,
+      "n_people": 25,
+      "folds": 5
+    }
+  },
+  {
+    "run_id": "005b07a3e6ec4f9daa7b6a0217e67e06",
+    "recipe": "exp3-width-64",
+    "status": "succeeded",
+    "note": "Experiment 3: CNN width 64. Reverted.",
+    "metrics": {
+      "form_acc_mean": 0.6308880453877673,
+      "exercise_acc_mean": 0.9793589270333456,
+      "form_acc_fold_spread": 0.10864978902953593,
+      "form_acc_fold_std": 0.04454899091608703,
+      "baseline_form_acc": 0.6240046112335388,
+      "delta_vs_baseline": 0.0068834341542285404,
+      "beats_baseline_by_more_than_spread": false,
+      "n_clips": 382,
+      "n_people": 25,
+      "folds": 5
+    }
+  },
+  {
+    "run_id": "3632f2e1fcb344de87bcb2a34f661e5f",
+    "recipe": "exp4-augmentation-time-stretch-jitter",
+    "status": "succeeded",
+    "note": "Experiment 4: time-stretch 0.8-1.2x + Gaussian jitter. Reverted.",
+    "metrics": {
+      "form_acc_mean": 0.6390461164755477,
+      "exercise_acc_mean": 0.9817323598977347,
+      "form_acc_fold_spread": 0.14272963323596233,
+      "form_acc_fold_std": 0.04870409154213466,
+      "baseline_form_acc": 0.6185373695611486,
+      "delta_vs_baseline": 0.02050874691439908,
+      "beats_baseline_by_more_than_spread": false,
+      "n_clips": 382,
+      "n_people": 25,
+      "folds": 5
+    }
+  },
+  {
+    "run_id": "cf5f9b6681fb4892ad45a39a245c077a",
+    "recipe": "formcheck-mnv3s-frozen-pool",
+    "status": "succeeded",
+    "note": "Earlier image-features experiment (different dataset/project): frozen MobileNetV3-Small, fixed val split.",
+    "metrics": {
+      "val_score": 0.6666666666666666,
+      "exercise_acc": 0.9259259259259259,
+      "form_acc": 0.4074074074074074,
+      "n_val": 27,
+      "model_size_mb_pt": 4.728597
+    }
+  }
+]

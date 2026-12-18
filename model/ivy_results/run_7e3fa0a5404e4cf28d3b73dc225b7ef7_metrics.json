@@ -1,0 +1,18 @@
+{
+  "run_id": "7e3fa0a5404e4cf28d3b73dc225b7ef7",
+  "recipe": "exp2-regularization-drop0.5-wd0.05",
+  "status": "succeeded",
+  "note": "Experiment 2: dropout 0.5 + weight decay 0.05. Reverted.",
+  "metrics": {
+    "form_acc_mean": 0.6011015689064948,
+    "exercise_acc_mean": 0.9825629246817879,
+    "form_acc_fold_spread": 0.119928594612139,
+    "form_acc_fold_std": 0.0435650458778436,
+    "baseline_form_acc": 0.6240046112335388,
+    "delta_vs_baseline": -0.022903042327043988,
+    "beats_baseline_by_more_than_spread": false,
+    "n_clips": 382,
+    "n_people": 25,
+    "folds": 5
+  }
+}

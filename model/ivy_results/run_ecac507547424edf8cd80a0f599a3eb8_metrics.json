@@ -1,0 +1,171 @@
+{
+  "run_id": "ecac507547424edf8cd80a0f599a3eb8",
+  "recipe": "baseline-oof-predictions",
+  "status": "succeeded",
+  "note": "Latest baseline rerun with per-clip out-of-fold predictions saved.",
+  "metrics": {
+    "form_acc_mean": 0.6365147331604663,
+    "exercise_acc_mean": 0.9824942366236974,
+    "form_acc_fold_means": [
+      0.6708860759493671,
+      0.624031007751938,
+      0.623015873015873,
+      0.5897435897435898,
+      0.6748971193415638
+    ],
+    "exercise_acc_fold_means": [
+      0.9957805907172995,
+      0.9496124031007752,
+      1.0,
+      1.0,
+      0.9670781893004116
+    ],
+    "form_acc_fold_spread": 0.08515352959797406,
+    "form_acc_fold_std": 0.032187572930769064,
+    "form_acc_range": [
+      0.5714285714285714,
+      0.7283950617283951
+    ],
+    "baseline_form_acc": 0.6240046112335388,
+    "delta_vs_baseline": 0.012510121926927464,
+    "beats_baseline_by_more_than_spread": false,
+    "per_fold": [
+      {
+        "fold": 0,
+        "n": 79,
+        "form_acc_seeds": [
+          0.7215189873417721,
+          0.5949367088607594,
+          0.6962025316455697
+        ],
+        "form_acc_mean": 0.6708860759493671,
+        "exercise_acc_mean": 0.9957805907172995
+      },
+      {
+        "fold": 1,
+        "n": 86,
+        "form_acc_seeds": [
+          0.6046511627906976,
+          0.6511627906976745,
+          0.6162790697674418
+        ],
+        "form_acc_mean": 0.624031007751938,
+        "exercise_acc_mean": 0.9496124031007752
+      },
+      {
+        "fold": 2,
+        "n": 84,
+        "form_acc_seeds": [
+          0.6547619047619048,
+          0.5714285714285714,
+          0.6428571428571429
+        ],
+        "form_acc_mean": 0.623015873015873,
+        "exercise_acc_mean": 1.0
+      },
+      {
+        "fold": 3,
+        "n": 52,
+        "form_acc_seeds": [
+          0.5961538461538461,
+          0.5769230769230769,
+          0.5961538461538461
+        ],
+        "form_acc_mean": 0.5897435897435898,
+        "exercise_acc_mean": 1.0
+      },
+      {
+        "fold": 4,
+        "n": 81,
+        "form_acc_seeds": [
+          0.6419753086419753,
+          0.654320987654321,
+          0.7283950617283951
+        ],
+        "form_acc_mean": 0.6748971193415638,
+        "exercise_acc_mean": 0.9670781893004116
+      }
+    ],
+    "n_clips": 382,
+    "n_people": 25,
+    "folds": 5,
+    "train_seeds": [
+      0,
+      1,
+      2
+    ],
+    "form_acc_3seed_avg": 0.6465968586387435,
+    "exercise_acc_3seed_avg": 0.981675392670157,
+    "form_acc_3seed_avg_seed_pred_ex": 0.6465968586387435,
+    "form_acc_3seed_avg_fold_means": [
+      0.6835443037974683,
+      0.6162790697674418,
+      0.6071428571428571,
+      0.5769230769230769,
+      0.7283950617283951
+    ],
+    "form_acc_3seed_avg_per_exercise": {
+      "squat": {
+        "n_true": 130,
+        "form_acc_3seed_avg_true_exercise": 0.6615384615384615,
+        "n_predicted": 131,
+        "form_acc_3seed_avg_predicted_exercise": 0.648854961832061
+      },
+      "push_up": {
+        "n_true": 130,
+        "form_acc_3seed_avg_true_exercise": 0.6538461538461539,
+        "n_predicted": 129,
+        "form_acc_3seed_avg_predicted_exercise": 0.6589147286821705
+      },
+      "bicep_curl": {
+        "n_true": 122,
+        "form_acc_3seed_avg_true_exercise": 0.6229508196721312,
+        "n_predicted": 122,
+        "form_acc_3seed_avg_predicted_exercise": 0.6311475409836066
+      }
+    },
+    "best_cutoff_by_predicted_exercise": {
+      "squat": {
+        "n": 131,
+        "best_threshold": 0.6,
+        "best_acc": 0.6793893129770993,
+        "acc_at_0.5": 0.648854961832061
+      },
+      "push_up": {
+        "n": 129,
+        "best_threshold": 0.6,
+        "best_acc": 0.6821705426356589,
+        "acc_at_0.5": 0.6589147286821705
+      },
+      "bicep_curl": {
+        "n": 122,
+        "best_threshold": 0.38,
+        "best_acc": 0.6475409836065574,
+        "acc_at_0.5": 0.6311475409836066
+      }
+    },
+    "form_acc_3seed_avg_per_exercise_cutoff_predicted": 0.6701570680628273,
+    "best_cutoff_by_true_exercise": {
+      "squat": {
+        "n": 130,
+        "best_threshold": 0.63,
+        "best_acc": 0.6923076923076923,
+        "acc_at_0.5": 0.6615384615384615
+      },
+      "push_up": {
+        "n": 130,
+        "best_threshold": 0.6,
+        "best_acc": 0.6846153846153846,
+        "acc_at_0.5": 0.6538461538461539
+      },
+      "bicep_curl": {
+        "n": 122,
+        "best_threshold": 0.38,
+        "best_acc": 0.6475409836065574,
+        "acc_at_0.5": 0.6229508196721312
+      }
+    },
+    "form_acc_3seed_avg_per_exercise_cutoff_true": 0.675392670157068,
+    "prediction_definition": "3-seed ensemble: exercise = argmax of mean exercise probs across seeds; p_bad_3seed_avg = mean across seeds of that seed's P(bad) for the ensemble-predicted exercise; threshold 0.5 unless per-exercise cutoff stated."
+  }
+}

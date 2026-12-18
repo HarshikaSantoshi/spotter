@@ -1,0 +1,13 @@
+{
+  "run_id": "cf5f9b6681fb4892ad45a39a245c077a",
+  "recipe": "formcheck-mnv3s-frozen-pool",
+  "status": "succeeded",
+  "note": "Earlier image-features experiment (different dataset/project): frozen MobileNetV3-Small, fixed val split.",
+  "metrics": {
+    "val_score": 0.6666666666666666,
+    "exercise_acc": 0.9259259259259259,
+    "form_acc": 0.4074074074074074,
+    "n_val": 27,
+    "model_size_mb_pt": 4.728597
+  }
+}
