@@ -1,0 +1,134 @@
+{
+  "procedure": "For each held-out fold, choose per-exercise cutoffs on the other 4 folds' 3-seed averaged OOF predictions (threshold grid 0.01-0.99, maximize accuracy, tie-break closest to 0.5), then score the held-out fold; rotate over all 5 folds.",
+  "source": "model/ivy_results/predictions.json",
+  "threshold_0.5_3seed_accuracy": 0.6465968586387435,
+  "nested_predicted_exercise": {
+    "accuracy": 0.6073298429319371,
+    "correct": 232,
+    "total": 382,
+    "folds": [
+      {
+        "fold": 0,
+        "n": 79,
+        "cutoffs": {
+          "bicep_curl": 0.59,
+          "push_up": 0.04,
+          "squat": 0.66
+        },
+        "correct": 49,
+        "accuracy": 0.620253164556962
+      },
+      {
+        "fold": 1,
+        "n": 86,
+        "cutoffs": {
+          "bicep_curl": 0.27,
+          "push_up": 0.06,
+          "squat": 0.63
+        },
+        "correct": 48,
+        "accuracy": 0.5581395348837209
+      },
+      {
+        "fold": 2,
+        "n": 84,
+        "cutoffs": {
+          "bicep_curl": 0.38,
+          "push_up": 0.6,
+          "squat": 0.6
+        },
+        "correct": 51,
+        "accuracy": 0.6071428571428571
+      },
+      {
+        "fold": 3,
+        "n": 52,
+        "cutoffs": {
+          "bicep_curl": 0.38,
+          "push_up": 0.06,
+          "squat": 0.6
+        },
+        "correct": 30,
+        "accuracy": 0.5769230769230769
+      },
+      {
+        "fold": 4,
+        "n": 81,
+        "cutoffs": {
+          "bicep_curl": 0.38,
+          "push_up": 0.81,
+          "squat": 0.32
+        },
+        "correct": 54,
+        "accuracy": 0.6666666666666666
+      }
+    ]
+  },
+  "nested_true_exercise": {
+    "accuracy": 0.6282722513089005,
+    "correct": 240,
+    "total": 382,
+    "folds": [
+      {
+        "fold": 0,
+        "n": 79,
+        "cutoffs": {
+          "bicep_curl": 0.38,
+          "push_up": 0.6,
+          "squat": 0.63
+        },
+        "correct": 55,
+        "accuracy": 0.6962025316455697
+      },
+      {
+        "fold": 1,
+        "n": 86,
+        "cutoffs": {
+          "bicep_curl": 0.27,
+          "push_up": 0.06,
+          "squat": 0.63
+        },
+        "correct": 49,
+        "accuracy": 0.5697674418604651
+      },
+      {
+        "fold": 2,
+        "n": 84,
+        "cutoffs": {
+          "bicep_curl": 0.38,
+          "push_up": 0.6,
+          "squat": 0.6
+        },
+        "correct": 51,
+        "accuracy": 0.6071428571428571
+      },
+      {
+        "fold": 3,
+        "n": 52,
+        "cutoffs": {
+          "bicep_curl": 0.38,
+          "push_up": 0.86,
+          "squat": 0.63
+        },
+        "correct": 31,
+        "accuracy": 0.5961538461538461
+      },
+      {
+        "fold": 4,
+        "n": 81,
+        "cutoffs": {
+          "bicep_curl": 0.38,
+          "push_up": 0.81,
+          "squat": 0.32
+        },
+        "correct": 54,
+        "accuracy": 0.6666666666666666
+      }
+    ]
+  },
+  "nested_global_single_cutoff": {
+    "accuracy": 0.6387434554973822,
+    "correct": 244,
+    "total": 382
+  }
+}

@@ -94,6 +94,23 @@ Cutoffs selected by sweeping thresholds 0.01–0.99 on the same out-of-fold pred
 - **Overall with per-exercise cutoffs (predicted exercise): 67.02%** (256/382), +2.36 pp over the 0.5 cutoff.
 - **Overall with per-exercise cutoffs (true exercise): 67.54%** (258/382).
 
+### Nested-CV validation of per-exercise cutoffs (honest estimate)
+Procedure: for each held-out fold, choose per-exercise cutoffs on the other 4 folds' OOF predictions (3-seed averaged `p_bad`, threshold grid 0.01–0.99, maximize accuracy, tie-break closest to 0.5), then score the held-out fold; rotate over all 5 folds. Computed locally from `model/ivy_results/predictions.json`; no new Ivy runs.
+
+| Held-out fold | n | Chosen cutoffs (squat / push_up / bicep_curl) | Held-out form accuracy |
+|---|---:|---|---:|
+| 0 | 79 | 0.66 / 0.04 / 0.59 | 62.03% |
+| 1 | 86 | 0.63 / 0.06 / 0.27 | 55.81% |
+| 2 | 84 | 0.60 / 0.60 / 0.38 | 60.71% |
+| 3 | 52 | 0.60 / 0.06 / 0.38 | 57.69% |
+| 4 | 81 | 0.32 / 0.81 / 0.38 | 66.67% |
+| **Overall** | **382** | — | **60.73% (232/382)** |
+
+- **Honest form accuracy with per-exercise cutoffs (predicted exercise): 60.73%** (232/382), **lower** than the 3-seed averaged 0.5 threshold (64.66%, 247/382).
+- True-exercise grouping nested CV: **62.83%** (240/382; fold accuracies 69.62%, 56.98%, 60.71%, 59.62%, 66.67%).
+- Nested single global cutoff: **63.87%** (244/382), also below 0.5.
+- Conclusion: the in-sample 67.02% / 67.54% per-exercise cutoff gains do not generalize; chosen cutoffs swing widely across outer folds (e.g., push_up 0.04–0.81). **Keep the 0.5 threshold.**
+
 ### Most-missed clips (3-seed averaged OOF predictions)
 - **83 clips** were missed by all 3 seeds; the 3-seed average misclassified **135 clips** (70 bad→good, 65 good→bad).
 - Full top-40 list: `model/ivy_results/most_missed.json`; full per-clip predictions: `model/ivy_results/predictions.json`.
@@ -142,7 +159,7 @@ Clips were imported to Ivy project `spotter-most-missed-clips` (`82ed7e3fefbd`) 
 
 ### Latest baseline rerun (`ecac5075…`)
 - Per-clip OOF predictions are saved in `model/ivy_results/predictions.json`, `most_missed.json` and `evaluation.json`; summary metrics for all earlier runs are in `model/ivy_results/run_*_metrics.json`, `earlier_runs_summary.json` and `all_runs_summary.json`.
-- 3-seed averaged form accuracy: **64.66%** (247/382). Per-exercise cutoffs (squat 0.60, push_up 0.60, bicep_curl 0.38) raise OOF form accuracy to **67.02%** by predicted exercise (67.54% by true exercise); these cutoffs are tuned on the same OOF predictions and are descriptive/optimistic.
+- 3-seed averaged form accuracy: **64.66%** (247/382). In-sample per-exercise cutoffs (squat 0.60, push_up 0.60, bicep_curl 0.38) gave 67.02% by predicted exercise (67.54% by true exercise), but nested CV (cutoff chosen on 4 folds, scored on the 5th) gives only **60.73%** (232/382) by predicted exercise (62.83% by true exercise), worse than the 0.5 cutoff; keep 0.5.
 - **83 clips** missed by all 3 seeds; **135 clips** misclassified by the 3-seed average (70 bad→good, 65 good→bad). Top misses and frame-check notes are above; full top-40 in `most_missed.json`.
 - **Fold 3 composition (computed locally from `slice/labels_allviews.csv`, same `fold_seed=0`):** subjects `004, 014, 019, 023, 026` (52 clips, the smallest fold; other folds have 79, 86, 84, 81 clips). Fold 3 contains the only two single-exercise people — subject `023` (4 clips, push_up only, no front view) and subject `026` (3 clips, squat only, all good) — and four of the five people (`014, 019, 023, 026`) had clips removed during data cleaning. Fold 3 was the hardest fold for the Ivy baseline (57.69%), Experiment 4 (55.77%) and the rerun (58.97%).
 - **Total spent:** $0.6795 of $1.50 (remaining: $0.8205). Latest run actual cost $0.1213.
